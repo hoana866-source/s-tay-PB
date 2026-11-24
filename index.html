@@ -93,7 +93,8 @@
       padding: 12px 14px; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px
     }
     .g>b { flex: 0 0 100%; font-size: 13.5px; font-weight: 600; color: var(--tx) }
-    .fs { display: flex; gap: 10px; flex: 1 1 240px; min-width: 0 }
+    .fs { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 240px; min-width: 0 }
+    .fs .f { flex: 1 1 150px }
     .f { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px }
     .f span { font-size: 13.5px; font-weight: 600; color: var(--mu); min-width: max-content }
     input, select {
@@ -120,7 +121,7 @@
     .bt button:hover { background: var(--hv); color: var(--ac); border-color: var(--bd2) }
     .bt button:active { transform: scale(.96) }
 
-    /* ---- Nút hành động ---- */
+    /* ---- Nút ---- */
     .ac { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 6px }
     .ac button {
       padding: 12px 18px; border-radius: 10px; border: 1px solid var(--bd2); background: #fff;
@@ -187,7 +188,15 @@
       #bk { display: block; position: absolute; inset: 0; background: rgba(20, 35, 55, .25); z-index: 4; transition: opacity .2s }
       nav.off + #bk { opacity: 0; pointer-events: none }
       .wrap { padding: 14px 12px 28px }
-      .fs { flex-basis: 100% }
+      .fs { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px }
+      .fs .f:only-child { grid-column: 1 / -1 }
+      .f { flex-direction: column; align-items: stretch; gap: 3px }
+      .f span { font-size: 12.5px; padding-left: 2px }
+      .g>b { flex: 1 1 auto; order: 0 }
+      .bt { order: 1; margin-left: auto }
+      .bt button { padding: 5px 10px }
+      .fs { order: 2 }
+      .g { padding: 10px 12px; gap: 8px }
     }
   </style>
 </head>
@@ -200,7 +209,7 @@
       <div class="wrap" id="w"></div>
     </main>
   </div>
-  <footer>(c) PHÁO BINH SƯ ĐOÀN 10</footer>
+  <footer>PHÁO BINH SƯ ĐOÀN 10</footer>
   <div id="ts"></div>
   <script>
     const RAD = Math.PI / 180, K = .06 * RAD, I = 'i', O = 'o', $ = id => document.getElementById(id);
@@ -211,7 +220,7 @@
     const pvAm = (am, dam) => {const r = am - dam; return r < 0 ? r + 6000 : r};
     const canhBao = (...gs) => {if (Math.min(...gs) < GOC_MIN) toast('Cảnh báo: một góc trong tam giác nhỏ hơn 2-50', 1)};
     const lgB = x => Math.abs(x) < 1e-12 ? NaN : Math.log10(Math.abs(x)) + 10;
-    const t5 = x => isFinite(x) ? x.toFixed(5) : '—';
+    const t5 = x => isFinite(x) ? x.toFixed(4) : '—';
 
     // ===== BẢNG BẮN CỐI 100 (5 liều) =====
     // Mỗi dòng: [D, GT(ly giác), B, Lz, Ld, Gn, Gd, Ap, tok, Vo, tol, Yd, t''b]
@@ -325,7 +334,7 @@
         g: [[I, 'Số N (N > 0)', [['n', 'N']]], [I, 'Góc α', [['a', 'Ly giác']]],
         [O, 'Logarit của N', [['lg', 'lg N']]], [O, 'Logarit lượng giác của α', [['ls', 'lg sin'], ['lc', 'lg cos'], ['lt', 'lg tan']]], [O, 'Logarit lượng giác của α (tiếp)', [['lct', 'lg cotang'], ['lsc', 'lg sec'], ['lcc', 'lg cosec']]]],
         c: v => {
-          const r = {}, L = x => x > 1e-12 ? Math.log10(x).toFixed(5) : '—';
+          const r = {}, L = x => x > 1e-12 ? Math.log10(x).toFixed(4) : '—';
           if (v.n > 0) r.lg = L(v.n);
           if (!isNaN(v.a)) {
             const s = sn(v.a), c = cs(v.a), zs = Math.abs(s) < 1e-12, zc = Math.abs(c) < 1e-12, D = lgB(s), E = lgB(c);
@@ -337,7 +346,8 @@
         }
       },
       {
-        id: 'bb', t: 'Tra bảng bắn', m: bbMount, h: `<div class="fm">Bảng bắn cối 100mm</div>
+        id: 'bb', t: 'Tra bảng bắn', m: bbMount, h: `<div class="fm">Bảng bắn cối 100mm — 5 liều, lập ở cự ly chẵn trăm.
+Kết quả ước lượng tuyến tính giữa 2 dòng trước–sau, không làm tròn.</div>
 <h3>Tra theo cự ly</h3>
 <div class="g"><b>Cự ly D (mét)</b><div class="bbq"><input id="bb_d" type="text" inputmode="decimal" autocomplete="off" placeholder="vd 1350"><button id="bb_bd">Tra cứu</button></div></div>
 <h3>Tra theo góc tầm</h3>
@@ -362,8 +372,8 @@
 <h3>Mẹo</h3><ul><li>Nhấn Enter trong ô nhập để tính / tra.</li><li>Tra logarit: chỉ điền ô cần tra, ô khác để trống.</li><li>Menu bên trái: bấm ☰ để ẩn/hiện.</li><li>App chạy hoàn toàn offline.</li></ul></div>`
       },
       {
-        id: 'lh', t: 'Liên hệ tác giả', h: `<div class="txt"><h3>Tác giả</h3><p><b>PHÁO BINH</b> SƯ ĐOÀN 10<br>Liên hệ kỹ thuật: 0328391264</p>
-<h3>Ghi nhận</h3><p>Thuật toán các bài toán từ trong đo đạc PB; bảng bắn cối 100mm.</p></div>`
+        id: 'lh', t: 'Liên hệ tác giả', h: `<div class="txt"><h3>Tác giả</h3><p><b>PHÁO BINH</b>SƯ 10<br>Góp ý kỹ thuật: 0328391264</p>
+<h3>Ghi nhận</h3><p>Thuật toán các bài toán từ trong đo đạc PB; bảng bắn cối 100mm</p></div>`
       }
     ];
 
@@ -410,7 +420,7 @@
       w.innerHTML = ''; w.appendChild(c);
     }
     const nv = $('nv'), IC = {thuan: '→', nghich: '⇄', cuctt: '⊙', g2: '△', ghdh: '⨯', log: 'lg', bb: '▦', help: '?', lh: 'i'};
-    nv.innerHTML = '<div class="brand"><i>PB</i><b>Sổ tay SQPB<small>PHÁO BINH SƯ ĐOÀN 10</small></b></div>';
+    nv.innerHTML = '<div class="brand"><i>PB</i><b>Sổ tay SQPB<small>Tính toán và Tra cứu</small></b></div>';
     P.forEach(p => {if (p.s) {const h = document.createElement('h4'); h.textContent = p.s; nv.appendChild(h)} const a = document.createElement('a'); a.innerHTML = '<span class="ic">' + (IC[p.id] || '•') + '</span><span>' + p.t + '</span>'; a.dataset.id = p.id; a.onclick = () => {show(p.id); if (innerWidth < 760) nv.classList.add('off')}; nv.appendChild(a)});
     $('hb').onclick = e => {e.stopPropagation(); nv.classList.toggle('off')};
     $('mn').onclick = () => {if (innerWidth < 760) nv.classList.add('off')};
