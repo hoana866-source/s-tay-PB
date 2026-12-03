@@ -121,7 +121,7 @@
     .bt button:hover { background: var(--hv); color: var(--ac); border-color: var(--bd2) }
     .bt button:active { transform: scale(.96) }
 
-    /* ---- Nút ---- */
+    /* ---- Nút hành động ---- */
     .ac { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 6px }
     .ac button {
       padding: 12px 18px; border-radius: 10px; border: 1px solid var(--bd2); background: #fff;
@@ -209,7 +209,7 @@
       <div class="wrap" id="w"></div>
     </main>
   </div>
-  <footer>PHÁO BINH SƯ ĐOÀN 10</footer>
+  <footer>(c) CAO ĐĂNG LỢI e66</footer>
   <div id="ts"></div>
   <script>
     const RAD = Math.PI / 180, K = .06 * RAD, I = 'i', O = 'o', $ = id => document.getElementById(id);
@@ -286,7 +286,7 @@
       {
         s: 'Tính toán', id: 'thuan', t: 'Thuận tọa độ',
         f: 'Biết tọa độ Q, cự ly QG và phương vị (QG). Tìm tọa độ G\nα = (AmQG − ΔAm)\nxM = xQ + D·cos α\nyM = yQ + D·sin α',
-        g: [[I, 'Độ lệch', [['dam', 'ΔAm']]], [I, 'Điểm Q', [['xQ', 'xQ'], ['yQ', 'yQ']]], [I, 'Cự ly Q→M', [['D', 'D']]], [I, 'Góc hướng', [['a', 'AmQG']]], [O, 'Điểm M', [['xM', 'xM'], ['yM', 'yM']]]],
+        g: [[I, 'Độ lệch', [['dam', 'ΔAm']]], [I, 'Điểm Q', [['xQ', 'xQ'], ['yQ', 'yQ']]], [I, 'Cự ly Q→G', [['D', 'D']]], [I, 'Góc hướng', [['a', 'AmQG']]], [O, 'Điểm M', [['xM', 'xG'], ['yM', 'yG']]]],
         c: v => {const a = v.a - v.dam; return {xM: v.xQ + v.D * cs(a), yM: v.yQ + v.D * sn(a)}}
       },
       {
@@ -319,6 +319,13 @@
         }
       },
       {
+        id: 'didan', t: 'Đi dần, giải ra',
+        f: 'Từ 1 điểm đã biết tọa độ, tìm đường thuận lợi để dẫn tìm tọa độ điểm cần tìm\nxB = xA + d·cos αAB\nyB = yA + d·sin αAB\n(dùng nút "Lấy B làm A" để đi tiếp)',
+        g: [[I, 'Điểm A', [['xA', 'xA'], ['yA', 'yA']]], [I, 'Phương vị', [['a', 'αAB']]], [I, 'Cự ly', [['d', 'd']]], [O, 'Điểm B', [['xB', 'xB'], ['yB', 'yB']]]],
+        x: [['Lấy B làm A', {xB: 'xA', yB: 'yA'}]],
+        c: v => ({xB: v.xA + v.d * cs(v.a), yB: v.yA + v.d * sn(v.a)})
+      },
+      {
         id: 'ghdh', t: 'Giao hội 2Q',
         f: 'Biết tọa độ Qch, cự ly 2Q, ĐH Qgh, ĐH Qch, phương vị Qch–M. Tính tọa độ M.\nγ = |ĐHgh − ĐHch|\nd1 = D·sin ĐHgh / sin γ\nxM = xQch + d1·cos Pv\nyM = yQch + d1·sin Pv',
         g: [[I, 'Điểm Qch', [['xQ', 'xQch'], ['yQ', 'yQch']]], [I, 'Cự ly 2Q', [['D', 'D']]], [I, 'Độ hướng', [['dg', 'ĐHgh'], ['dc', 'ĐHch']]], [I, 'Phương vị Qch→M', [['a', 'Pv']]], [O, 'Điểm M', [['xM', 'xM'], ['yM', 'yM']]], [O, 'Kết quả phụ', [['gm', 'γ'], ['d1', 'd1']]]],
@@ -346,8 +353,7 @@
         }
       },
       {
-        id: 'bb', t: 'Tra bảng bắn', m: bbMount, h: `<div class="fm">Bảng bắn cối 100mm — 5 liều, lập ở cự ly chẵn trăm.
-Kết quả ước lượng tuyến tính giữa 2 dòng trước–sau, không làm tròn.</div>
+        id: 'bb', t: 'Tra bảng bắn', m: bbMount, h: `<div class="fm">Bảng bắn cối 100mm — 5 liều.</div>
 <h3>Tra theo cự ly</h3>
 <div class="g"><b>Cự ly D (mét)</b><div class="bbq"><input id="bb_d" type="text" inputmode="decimal" autocomplete="off" placeholder="vd 1350"><button id="bb_bd">Tra cứu</button></div></div>
 <h3>Tra theo góc tầm</h3>
@@ -355,11 +361,11 @@ Kết quả ước lượng tuyến tính giữa 2 dòng trước–sau, không 
 <h3>Kết quả</h3><div id="bb_kq"><div class="nt">Nhập cự ly hoặc góc tầm rồi bấm Tra cứu.</div></div>`
       },
       {
-        s: 'Khác', id: 'help', t: 'Trợ giúp', h: `<div class="txt"><h3>Quy ước</h3><ul>
+        s: 'Khác', id: 'help', t: 'Trợ giúp', h: `<div class="txt"><h3>CÁC NỘI DUNG CƠ BẢN</h3><ul>
 <li>Góc tính bằng <b>ly giác</b>: 6000 ly giác = 360°, 3000 ly giác = 180°.</li>
 <li>Hướng góc tính từ trục x: x = D·cos α, y = D·sin α.</li>
-<li>ΔAm là số hiệu chỉnh góc (độ lệch) trừ vào góc hướng.</li>
-<li>Số thập phân dùng dấu chấm (123.5). Kết quả tọa độ làm tròn 1 chữ số thập phân.</li>
+<li>.........</li>
+<li>Số thập phân dùng dấu chấm (123.5). Kết quả tọa độ làm tròn 1 chữ số thập phân 4 bỏ 5 thêm như ở trường PB được học.</li>
 <li>Bài 2G có góc trong tam giác nhỏ hơn 2-50 thì báo cảnh báo.</li></ul>
 <h3>Tra bảng bắn</h3><ul>
 <li><b>Theo cự ly</b>: nhập cự ly (m), bấm Tra cứu → hiện lần lượt từng liều bắn được cự ly đó, kèm góc tầm và các hệ số ước lượng giữa 2 dòng chẵn trăm trước–sau.</li>
@@ -372,8 +378,8 @@ Kết quả ước lượng tuyến tính giữa 2 dòng trước–sau, không 
 <h3>Mẹo</h3><ul><li>Nhấn Enter trong ô nhập để tính / tra.</li><li>Tra logarit: chỉ điền ô cần tra, ô khác để trống.</li><li>Menu bên trái: bấm ☰ để ẩn/hiện.</li><li>App chạy hoàn toàn offline.</li></ul></div>`
       },
       {
-        id: 'lh', t: 'Liên hệ tác giả', h: `<div class="txt"><h3>Tác giả</h3><p><b>PHÁO BINH</b>SƯ 10<br>Góp ý kỹ thuật: 0328391264</p>
-<h3>Ghi nhận</h3><p>Thuật toán các bài toán từ trong đo đạc PB; bảng bắn cối 100mm</p></div>`
+        id: 'lh', t: 'Liên hệ tác giả', h: `<div class="txt"><h3>Tác giả</h3><p><b>CAO ĐĂNG LỢI</b> — eBB66/f10<br>Góp ý: 0969.985.663</p>
+<h3>Ghi nhận</h3><p>Thuật toán các bài toán từ trong đo đạc PB</p></div>`
       }
     ];
 
@@ -413,14 +419,15 @@ Kết quả ước lượng tuyến tính giữa 2 dòng trước–sau, không 
       a.innerHTML = '<button class="pr">Tính toán</button>';
       a.firstChild.onclick = () => run(p);
       const cl = document.createElement('button'); cl.textContent = 'Làm mới'; cl.onclick = () => c.querySelectorAll('input').forEach(i => i.value = ''); a.appendChild(cl);
+      (p.x || []).forEach(([l, m]) => {const b = document.createElement('button'); b.textContent = l; b.onclick = () => {if (!Object.keys(m).some(k => $(p.id + '_' + k).value)) return toast('Chưa có điểm B, bấm Tính toán trước', 1); for (const k in m) $(p.id + '_' + m[k]).value = $(p.id + '_' + k).value; Object.keys(m).forEach(k => $(p.id + '_' + k).value = ''); toast('Đã lấy B làm A, nhập phương vị và cự ly tiếp theo')}; a.appendChild(b)});
       let last = '', ad = 0;
       p.g.forEach(g => {if (g[0] != last) {if (g[0] == O && !ad) {c.appendChild(a); ad = 1} last = g[0]; const h = document.createElement('h3'); h.textContent = g[0] == I ? 'Dữ liệu vào' : 'Kết quả'; c.appendChild(h)} c.appendChild(row(p, g))});
       if (!ad) c.appendChild(a);
       c.onkeydown = e => {if (e.key == 'Enter' && e.target.tagName == 'INPUT') run(p)};
       w.innerHTML = ''; w.appendChild(c);
     }
-    const nv = $('nv'), IC = {thuan: '→', nghich: '⇄', cuctt: '⊙', g2: '△', ghdh: '⨯', log: 'lg', bb: '▦', help: '?', lh: 'i'};
-    nv.innerHTML = '<div class="brand"><i>PB</i><b>Sổ tay SQPB<small>Tính toán và Tra cứu</small></b></div>';
+    const nv = $('nv'), IC = {thuan: '→', nghich: '⇄', cuctt: '⊙', g2: '△', didan: '↝', ghdh: '⨯', log: 'lg', bb: '▦', help: '?', lh: 'i'};
+    nv.innerHTML = '<div class="brand"><i>PB</i><b>Sổ tay SQPB<small>Tính toán · Tra cứu</small></b></div>';
     P.forEach(p => {if (p.s) {const h = document.createElement('h4'); h.textContent = p.s; nv.appendChild(h)} const a = document.createElement('a'); a.innerHTML = '<span class="ic">' + (IC[p.id] || '•') + '</span><span>' + p.t + '</span>'; a.dataset.id = p.id; a.onclick = () => {show(p.id); if (innerWidth < 760) nv.classList.add('off')}; nv.appendChild(a)});
     $('hb').onclick = e => {e.stopPropagation(); nv.classList.toggle('off')};
     $('mn').onclick = () => {if (innerWidth < 760) nv.classList.add('off')};
